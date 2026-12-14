@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101018"><meta name="description" content="AI Virtual Studio — photography and filmmaking workspace">
+  <title>AI Virtual Studio</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="#"><span class="brand-mark">✦</span><span>AI VIRTUAL <b>STUDIO</b></span></a><div class="top-actions"><span class="status"><i></i> Studio ready</span><button class="btn btn-quiet" id="helpBtn">How it works</button></div></header>
+  <main class="shell">
+    <section class="intro"><div><p class="eyebrow">YOUR CREATIVE SPACE</p><h1>Make every frame<br><span>look extraordinary.</span></h1><p class="sub">Capture, preview and prepare your photos and videos in one studio. AI transformations will be added in carefully tested stages.</p></div><div class="quality"><span>OUTPUT TARGET</span><strong>UP TO 4K</strong><small>Hardware and model dependent</small></div></section>
+    <section class="workspace">
+      <div class="preview-panel"><div class="panel-head"><div><span class="eyebrow">01 / CANVAS</span><h2>Your preview</h2></div><span class="live-pill" id="previewStatus">NO MEDIA</span></div>
+        <div class="stage" id="stage"><div class="empty-state" id="emptyState"><div class="camera-icon">◎</div><h3>Your next great frame starts here.</h3><p>Start your camera or upload a photo or video.</p><div class="empty-actions"><button class="btn btn-primary" id="startCamera">Start camera</button><label class="btn btn-outline" for="mediaInput">Upload media</label><input id="mediaInput" type="file" accept="image/*,video/*" hidden></div></div><video id="cameraVideo" autoplay playsinline muted hidden></video><img id="photoPreview" alt="Uploaded photo preview" hidden><video id="videoPreview" controls playsinline hidden></video></div>
+        <div class="capture-row"><button class="btn btn-outline" id="captureBtn" disabled>◉ Capture photo</button><button class="btn btn-quiet" id="stopCamera" disabled>Stop camera</button><button class="btn btn-quiet" id="clearMedia">Clear</button></div>
+      </div>
+      <aside class="tools-panel"><div class="panel-head"><div><span class="eyebrow">02 / CREATIVE TOOLS</span><h2>Studio controls</h2></div></div>
+        <div class="tool-group"><h3>Scene direction</h3><label for="scene">Background concept</label><select id="scene"><option value="original">Keep original</option><option value="studio">Professional studio (planned)</option><option value="cinematic">Cinematic location (planned)</option><option value="nature">Nature / outdoors (planned)</option></select><p class="hint">AI scene replacement is planned; this selector does not generate a new background yet.</p></div>
+        <div class="tool-group"><h3>Image adjustments</h3><div class="range-line"><label for="brightness">Brightness</label><output id="brightnessValue">100%</output></div><input type="range" id="brightness" min="50" max="150" value="100"><div class="range-line"><label for="contrast">Contrast</label><output id="contrastValue">100%</output></div><input type="range" id="contrast" min="50" max="150" value="100"><div class="range-line"><label for="saturation">Saturation</label><output id="saturationValue">100%</output></div><input type="range" id="saturation" min="0" max="200" value="100"></div>
+        <div class="tool-group"><h3>Identity protection</h3><div class="identity-note"><span>✧</span><div><b>Identity-first workflow</b><p>Face-preserving AI processing is a core requirement, but is not active in this first browser build.</p></div></div></div>
+        <button class="btn btn-primary btn-wide" id="exportBtn" disabled>Export adjusted photo</button><p class="hint" id="exportHint">Upload or capture a photo to enable export.</p>
+      </aside>
+    </section>
+    <section class="roadmap"><div><p class="eyebrow">BUILD ROADMAP</p><h2>From camera to virtual production.</h2></div><div class="roadmap-grid"><article><span>01</span><h3>Capture & preview</h3><p>Camera access, media upload and responsive studio controls.</p><b class="tag ready">In this build</b></article><article><span>02</span><h3>Smart editing</h3><p>Segmentation, background tools, retouching and subject tracking.</p><b class="tag planned">Planned</b></article><article><span>03</span><h3>AI transformations</h3><p>Wardrobe, makeup, hairstyle, props, locations and cinematic looks.</p><b class="tag planned">Planned</b></article><article><span>04</span><h3>Video & 4K pipeline</h3><p>Long-form timelines, shot consistency, rendering and quality checks.</p><b class="tag planned">Planned</b></article></div></section>
+    <footer>AI Virtual Studio <span>Built to grow — free-first, modular and transparent.</span></footer>
+  </main><dialog id="helpDialog"><div class="dialog-head"><h2>Welcome to your studio</h2><button class="btn btn-quiet" id="closeHelp">✕</button></div><p>This first version provides camera preview, media upload, basic photo adjustments and export. Realistic AI scene, clothing, makeup, hairstyle and long-video generation are not enabled yet and will require dedicated AI models and processing capacity.</p><p><b>Privacy:</b> camera access requires your permission. This browser prototype processes adjustments locally and does not upload your media to a server.</p></dialog>
+  <script src="app.js"></script>
+</body></html>
